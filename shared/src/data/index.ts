@@ -10,3 +10,6 @@ export * from './dummy-objects/patient.js';
 
 export { getDefaultTechnicalChallengeTemplate } from './default-state/tmp-default-technical-challenge.js';
 export { getBasementExplosionTechnicalChallenge } from './default-state/tmp-basementexplosion-technical-challenge.js';
+export { getRoomFireTechnicalChallenge } from './default-state/tmp-roomfire-technical-challenge.js';
+export { getTrafficAccidentTechnicalChallenge } from './default-state/tmp-trafficaccident-technical-challenge.js';
+export { getHazmatTechnicalChallenge } from './default-state/tmp-hazmat-technical-challenge.js';
