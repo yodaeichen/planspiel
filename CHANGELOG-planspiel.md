@@ -3,6 +3,11 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.2.5] – 2026-12-23 (Testing/Entwicklung)
+
+### Behoben
+- Update-Einzeiler: `planspiel-update` wird mit absolutem Pfad aufgerufen (`pct exec` hat `/usr/local/bin` nicht im PATH, Fehler „Failed to exec planspiel-update“).
+
 ## [0.2.4] – 2026-12-23 (Testing/Entwicklung)
 
 ### Hinzugefügt

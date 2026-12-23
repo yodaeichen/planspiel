@@ -32,4 +32,4 @@ if ! pct exec "$CTID" -- test -x /usr/local/bin/planspiel-update; then
 fi
 
 echo ">> Update in Container $CTID"
-pct exec "$CTID" -- planspiel-update
+pct exec "$CTID" -- /usr/local/bin/planspiel-update
