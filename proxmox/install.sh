@@ -104,7 +104,12 @@ pct push "$CTID" "$TMPD/ct-setup.sh" /root/ct-setup.sh --perms 0700
 pct push "$CTID" "$TMPD/planspiel-install.env" /root/planspiel-install.env --perms 0600
 
 echo ">> Installation im Container (dauert, v.a. der erste Docker-Build)"
-pct exec "$CTID" -- bash /root/ct-setup.sh /root/planspiel-install.env
+if ! pct exec "$CTID" -- bash /root/ct-setup.sh /root/planspiel-install.env; then
+    echo "FEHLER: Die Installation im Container $CTID ist fehlgeschlagen (Meldung siehe oben)." >&2
+    echo "Nach Behebung erneut starten (läuft sicher mehrfach):" >&2
+    echo "  pct exec $CTID -- bash /root/ct-setup.sh /root/planspiel-install.env" >&2
+    exit 1
+fi
 pct exec "$CTID" -- rm -f /root/ct-setup.sh
 
 CT_IP=$(pct exec "$CTID" -- hostname -I 2>/dev/null | awk '{print $1}')

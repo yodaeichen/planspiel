@@ -24,5 +24,12 @@ if [ -z "$CTID" ]; then
     esac
 fi
 
+if ! pct exec "$CTID" -- test -x /usr/local/bin/planspiel-update; then
+    echo "Container $CTID hat kein planspiel-update – die Installation wurde dort nicht abgeschlossen." >&2
+    echo "Setup erneut starten (läuft sicher mehrfach, zeigt den Fehler an):" >&2
+    echo "  pct exec $CTID -- bash /root/ct-setup.sh /root/planspiel-install.env" >&2
+    exit 1
+fi
+
 echo ">> Update in Container $CTID"
 pct exec "$CTID" -- planspiel-update
