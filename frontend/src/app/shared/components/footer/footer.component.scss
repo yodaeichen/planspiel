@@ -1,0 +1,87 @@
+// Fester Rahmen: Flammen und Fußzeile am unteren Fensterrand, der Inhalt läuft dazwischen.
+// Die Höhe der Flammen richtet sich nach der Höhe des Fensters.
+:host {
+    --fuss-feuer: clamp(56px, 13vh, 150px);
+    --fuss-zeile: 38px;
+    --fuss-h: calc(
+        var(--fuss-feuer) + var(--fuss-zeile) + env(safe-area-inset-bottom)
+    );
+    display: block;
+}
+
+.ps-fuss {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 15;
+    height: var(--fuss-h);
+    overflow: hidden;
+    background:
+        url('/assets/design/feuer.webp') center 7% / max(100%, 1100px) auto
+            no-repeat,
+        linear-gradient(to bottom, rgba(247, 244, 240, 0), #f7f4f0 26px);
+}
+
+.ps-fuss-figur {
+    position: absolute;
+    right: max(4%, calc(50% - 640px));
+    top: 4px;
+    height: calc(var(--fuss-feuer) * 2.5);
+    width: auto;
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ps-fuss-zeile {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--fuss-zeile) + env(safe-area-inset-bottom));
+    padding: 0 16px env(safe-area-inset-bottom);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    white-space: nowrap;
+    overflow: hidden;
+    background: rgba(22, 24, 29, 0.94);
+    color: #d9dde4;
+    font-size: 13px;
+
+    a {
+        color: #fff;
+        text-decoration: none;
+
+        &:hover {
+            color: #ffa54a;
+        }
+    }
+}
+
+@media (max-width: 760px) {
+    :host {
+        --fuss-feuer: clamp(40px, 8vh, 72px);
+        --fuss-zeile: 34px;
+    }
+
+    .ps-fuss-figur {
+        right: -6px;
+    }
+
+    .ps-fuss-zeile {
+        font-size: 12px;
+    }
+
+    .ps-fuss-optional {
+        display: none;
+    }
+}
+
+@media print {
+    .ps-fuss {
+        display: none;
+    }
+}

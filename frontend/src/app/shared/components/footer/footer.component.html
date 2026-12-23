@@ -1,21 +1,28 @@
-<div class="mt-4 p-3 bg-light">
-    <div class="container">
-        <div class="d-flex justify-content-between">
-            <div>
-                Planspiel, Version {{ version }} –
-                <a href="https://github.com/yodaeichen/planspiel/issues" target="_blank" rel="noopener">
-                    Feedback geben
-                </a>
-            </div>
-
-            <!--If you change it here, also change it in index.html so it available even without JavaScript-->
-            <div>
-                <a [href]="docsUrl">Hilfe/Anleitung</a> ·
-                <a routerLink="/about/terms">Nutzungsbedingungen</a> ·
-                <a routerLink="/about/license">Lizenz</a> ·
-                <a routerLink="/about/privacy">Datenschutz</a> ·
-                <a routerLink="/about/imprint">Impressum</a>
-            </div>
-        </div>
+<footer class="ps-fuss">
+    <img class="ps-fuss-figur" src="assets/design/atemschutz.svg" alt="" />
+    <div class="ps-fuss-zeile">
+        <span>Planspiel {{ version }}</span>
+        <span class="ps-fuss-optional">·</span>
+        <a
+            class="ps-fuss-optional"
+            href="https://github.com/yodaeichen/planspiel/issues"
+            target="_blank"
+            rel="noopener"
+        >
+            Feedback
+        </a>
+        <span class="ps-fuss-optional">·</span>
+        <!--If you change it here, also change it in index.html so it available even without JavaScript-->
+        <a [href]="docsUrl">Hilfe</a>
+        <span class="ps-fuss-optional">·</span>
+        <a class="ps-fuss-optional" routerLink="/about/terms">
+            Nutzungsbedingungen
+        </a>
+        <span>·</span>
+        <a routerLink="/about/license">Lizenz</a>
+        <span>·</span>
+        <a routerLink="/about/privacy">Datenschutz</a>
+        <span>·</span>
+        <a routerLink="/about/imprint">Impressum</a>
     </div>
-</div>
+</footer>

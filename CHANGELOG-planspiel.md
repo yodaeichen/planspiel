@@ -3,6 +3,13 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.3.0] – 2026-12-23 (Testing/Entwicklung)
+
+### Geändert
+- Neues Design im Feuer-Look wie DIVERA Gateway und BMA-Simulator: dunkle Kopfzeile mit orangem Rand, warmer Seitenhintergrund, dunkle Schaltflächen, Links in Glutfarbe.
+- Feste Fußzeile mit Flammen und Atemschutz-Figur (auf den Seiten mit Kopf- und Fußzeile, nicht in der Übungsansicht mit der Karte). Auf dem Handy werden weniger Links gezeigt.
+- Neues Logo „PS" (Feuerhintergrund mit durchscheinendem Feuerwehrmann) in der Kopfzeile, als Favicon und als Apple-Touch-Icon.
+
 ## [0.2.5] – 2026-12-23 (Testing/Entwicklung)
 
 ### Behoben

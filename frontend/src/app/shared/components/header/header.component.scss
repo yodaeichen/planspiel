@@ -4,6 +4,38 @@
     z-index: 10;
 }
 
+.ps-header {
+    background-color: #16181d;
+    border-bottom: 4px solid #ee7d22;
+}
+
+.ps-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #fff;
+
+    img {
+        border-radius: 7px;
+        flex: none;
+    }
+}
+
+.ps-brand-accent {
+    color: #ffa54a;
+}
+
+.ps-header .nav-link {
+    color: #d5dae3;
+
+    &:hover,
+    &:focus-visible {
+        color: #ffa54a;
+    }
+}
+
 .dropdown.openonhover:hover > .dropdown-menu {
     display: block;
     position: absolute;

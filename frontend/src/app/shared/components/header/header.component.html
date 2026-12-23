@@ -1,6 +1,9 @@
-<nav class="navbar bg-body-tertiary mb-4">
+<nav class="navbar navbar-dark ps-header mb-4" data-bs-theme="dark">
     <div class="container container-fluid">
-        <a routerLink="/" class="navbar-brand">Planspiel</a>
+        <a routerLink="/" class="navbar-brand ps-brand">
+            <img src="assets/design/logo-96.png" width="34" height="34" alt="" />
+            <span>Plan<span class="ps-brand-accent">spiel</span></span>
+        </a>
         <ul
             ngbNav
             [activeId]="route.url | async"

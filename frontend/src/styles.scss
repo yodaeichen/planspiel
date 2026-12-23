@@ -61,6 +61,70 @@ main {
     min-height: calc(100dvh - 160px);
 }
 
+// ---------------------------------------------------------------------------
+// Planspiel-Design (Feuer-Optik wie DIVERA Gateway / BMA-Simulator)
+// ---------------------------------------------------------------------------
+:root {
+    --ps-ink: #16181d;
+    --ps-feuer: #ee7d22;
+    --ps-glut: #9a3d0a;
+    --ps-bg: #f7f4f0;
+    --bs-body-bg: var(--ps-bg);
+    --bs-body-bg-rgb: 247, 244, 240;
+    --bs-body-color: var(--ps-ink);
+    --bs-body-color-rgb: 22, 24, 29;
+    --bs-primary: var(--ps-ink);
+    --bs-primary-rgb: 22, 24, 29;
+    --bs-link-color: var(--ps-glut);
+    --bs-link-color-rgb: 154, 61, 10;
+    --bs-link-hover-color: #c2570c;
+    --bs-link-hover-color-rgb: 194, 87, 12;
+    --bs-border-color: #e5ded4;
+    --bs-tertiary-bg: #f1ede7;
+    --bs-tertiary-bg-rgb: 241, 237, 231;
+}
+
+.btn-primary {
+    --bs-btn-bg: #16181d;
+    --bs-btn-border-color: #16181d;
+    --bs-btn-hover-bg: #2b2f37;
+    --bs-btn-hover-border-color: #2b2f37;
+    --bs-btn-active-bg: #2b2f37;
+    --bs-btn-active-border-color: #2b2f37;
+    --bs-btn-disabled-bg: #16181d;
+    --bs-btn-disabled-border-color: #16181d;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #16181d;
+    --bs-btn-border-color: #16181d;
+    --bs-btn-hover-bg: #16181d;
+    --bs-btn-hover-border-color: #16181d;
+    --bs-btn-active-bg: #16181d;
+    --bs-btn-active-border-color: #16181d;
+    --bs-btn-disabled-color: #16181d;
+    --bs-btn-disabled-border-color: #16181d;
+}
+
+// Fester Fuß mit Flammen: Platz am Seitenende lassen
+body:has(app-footer) {
+    padding-bottom: calc(
+        clamp(56px, 13vh, 150px) + 38px + env(safe-area-inset-bottom) + 16px
+    );
+}
+
+@media (max-width: 760px) {
+    body:has(app-footer) {
+        padding-bottom: calc(
+            clamp(40px, 8vh, 72px) + 34px + env(safe-area-inset-bottom) + 16px
+        );
+    }
+}
+
+.bg-light {
+    background-color: #f1ede7 !important;
+}
+
 .modal-xxl {
     width: 90%;
     max-width: 90%;
