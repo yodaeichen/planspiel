@@ -1,0 +1,18 @@
+# Changelog planspiel (MB-IT Solutions Fork)
+
+Änderungen gegenüber dem Upstream-Projekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
+Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
+
+## [0.1.0] – 2026-12-23 (Testing/Entwicklung)
+
+### Hinzugefügt
+- Fahrzeuge LF, TLF, DLK, RW, ELW, GW-G mit Besatzung und Material.
+- Materialvorlagen Pressluftatmer, hydraulisches Rettungsgerät, Gefahrgut-Messtechnik.
+- Einsatzszenarien als Zustandsautomaten: Zimmerbrand mit vermisster Person, Verkehrsunfall mit technischer Rettung, Gefahrgut-/ABC-Einsatz.
+- Proxmox-Einzeiler-Installer (`proxmox/install.sh`) mit Auswahldialogen, Docker-Stack inkl. Login (Authelia), Update- und Backup-Befehl.
+- Lizenz-/Quellcode-Hinweis (AGPL-3.0) und Platzhalter für Impressum/Datenschutz unter `proxmox/about`.
+- Tests für die Feuerwehr-Vorlagen und GitHub-Workflow `planspiel-test.yml`.
+
+### Bekannt
+- Es werden Platzhalter-Grafiken verwendet; eigene Fahrzeug- und Szenario-Bilder fehlen noch.
+- Nur als Testversion gekennzeichnet, Nutzung auf eigene Gefahr.

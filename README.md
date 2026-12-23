@@ -1,3 +1,32 @@
+# planspiel – FüSim Digital Feuerwehr (MB-IT Solutions)
+
+> **Testing/Entwicklung – Nutzung auf eigene Gefahr.**
+
+Fork von [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital) (AGPL-3.0) mit Feuerwehr-Fahrzeugen (LF, TLF, DLK, RW, ELW, GW-G) und Einsatzszenarien (Zimmerbrand, Verkehrsunfall mit technischer Rettung, Gefahrgut/ABC). Änderungen: [CHANGELOG-planspiel.md](CHANGELOG-planspiel.md).
+
+## Installation auf Proxmox (Einzeiler)
+
+Auf dem Proxmox-Host als root ausführen:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/yodaeichen/planspiel/dev/proxmox/install.sh)"
+```
+
+Der Installer fragt per Dialog nach Container-ID, Ressourcen, Netzwerk, Domains und dem ersten Benutzer. Er legt einen Debian-LXC an, installiert Docker, baut das Image (erster Build: 10–20 Minuten, mind. 6 GB RAM) und startet planspiel, die Datenbank und den Login (Authelia).
+
+Danach im Nginx Proxy Manager zwei Proxy Hosts anlegen (SSL, Force SSL):
+
+| Domain | Ziel | Websockets |
+|---|---|---|
+| `planspiel.lg-eichen.de` | `http://<CT-IP>:80` | **an** |
+| `auth-planspiel.lg-eichen.de` | `http://<CT-IP>:9091` | aus |
+
+Beide Namen müssen im internen DNS (Pi-hole) auflösen, auch aus dem Container heraus: Das Backend startet erst, wenn der Login-Server unter seiner öffentlichen URL erreichbar ist.
+
+Wartung im Container: `planspiel-update` (aktualisiert, vorher Backup) und `planspiel-backup` (nach `/var/backups/planspiel`).
+
+---
+
 # FüSim Digital
 
 ## If you're interested in the most recent stable release, please check out the [main](https://github.com/hpi-sam/fuesim-digital/tree/main) branch.

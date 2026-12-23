@@ -1,0 +1,53 @@
+# Produktiv-Stack für "planspiel" (MB-IT Solutions Fork von FüSim Digital)
+# Wird vom Proxmox-Installer (proxmox/install.sh) verwendet:
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Die Konfiguration steht in .env (vom Installer erzeugt, nicht im Git).
+name: planspiel
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/Dockerfile
+        image: planspiel-app:local
+        restart: unless-stopped
+        depends_on:
+            db:
+                condition: service_healthy
+            authelia:
+                condition: service_started
+        ports:
+            - '80:80'
+        env_file:
+            - .env
+        volumes:
+            # Impressum/Datenschutz/Lizenz (AGPL-Quellcode-Hinweis) – siehe proxmox/about
+            - ./proxmox/about:/usr/local/app/frontend/assets/about:ro
+
+    db:
+        image: docker.io/postgres:18
+        restart: unless-stopped
+        volumes:
+            - db:/var/lib/postgresql
+        environment:
+            - POSTGRES_USER=${DFM_DB_USER}
+            - POSTGRES_PASSWORD=${DFM_DB_PASSWORD}
+            - POSTGRES_DB=${DFM_DB_NAME}
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+    # Login-Provider (OIDC). Das Backend startet nur, wenn dieser erreichbar ist.
+    # Konfiguration/Benutzer liegen in ./authelia-data (vom Installer erzeugt).
+    authelia:
+        image: docker.io/authelia/authelia:4.39.16
+        restart: unless-stopped
+        ports:
+            - '9091:9091'
+        volumes:
+            - ./authelia-data:/config
+
+volumes:
+    db:
