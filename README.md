@@ -23,7 +23,17 @@ Danach im Nginx Proxy Manager zwei Proxy Hosts anlegen (SSL, Force SSL):
 
 Beide Namen müssen im internen DNS (Pi-hole) auflösen, auch aus dem Container heraus: Das Backend startet erst, wenn der Login-Server unter seiner öffentlichen URL erreichbar ist.
 
-Wartung im Container: `planspiel-update` (aktualisiert, vorher Backup) und `planspiel-backup` (nach `/var/backups/planspiel`).
+## Update (Einzeiler)
+
+Auf dem Proxmox-Host als root; sichert vorher, holt den neuen Stand und baut neu:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/yodaeichen/planspiel/dev/proxmox/update.sh)"
+```
+
+Der Container wird am Tag `planspiel` erkannt; bei mehreren Containern die ID anhängen (`bash update.sh 105`).
+
+Im Container selbst: `planspiel-update` und `planspiel-backup` (nach `/var/backups/planspiel`).
 
 ---
 

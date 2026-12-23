@@ -9,7 +9,7 @@ Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Versi
 - Fahrzeuge LF, TLF, DLK, RW, ELW, GW-G mit Besatzung und Material.
 - Materialvorlagen Pressluftatmer, hydraulisches Rettungsgerät, Gefahrgut-Messtechnik.
 - Einsatzszenarien als Zustandsautomaten: Zimmerbrand mit vermisster Person, Verkehrsunfall mit technischer Rettung, Gefahrgut-/ABC-Einsatz.
-- Proxmox-Einzeiler-Installer (`proxmox/install.sh`) mit Auswahldialogen, Docker-Stack inkl. Login (Authelia), Update- und Backup-Befehl.
+- Proxmox-Einzeiler-Installer (`proxmox/install.sh`) und Update-Einzeiler (`proxmox/update.sh`) mit Auswahldialogen, Docker-Stack inkl. Login (Authelia), Update- und Backup-Befehl.
 - Lizenz-/Quellcode-Hinweis (AGPL-3.0) und Platzhalter für Impressum/Datenschutz unter `proxmox/about`.
 - Tests für die Feuerwehr-Vorlagen und GitHub-Workflow `planspiel-test.yml`.
 
