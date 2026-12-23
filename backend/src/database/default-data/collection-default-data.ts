@@ -131,6 +131,18 @@ const fuesimDigitalFirefighting2026DefaultCollectionData: DefaultCollection = {
                 title: template.vehicleType,
                 description: '',
                 content: replaceDependencies(template, [
+                    ...Object.values(firefightingDefaultMaterialTemplates).map(
+                        (t) => ({
+                            old: t.id as ElementVersionId,
+                            new: newElementVersionId(t.id),
+                        })
+                    ),
+                    ...Object.values(firefightingDefaultPersonnelTemplates).map(
+                        (t) => ({
+                            old: t.id as ElementVersionId,
+                            new: newElementVersionId(t.id),
+                        })
+                    ),
                     ...Object.values(defaultMaterialTemplates).map((t) => ({
                         old: t.id as ElementVersionId,
                         new: newElementVersionId(t.id),

@@ -3,6 +3,16 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.2.4] – 2026-12-23 (Testing/Entwicklung)
+
+### Hinzugefügt
+- Fahrzeug **TLF 3000** (Trupp: Maschinist + Trupp) mit Löschwassertank 3.000 l, Schaummitteltank 120 l und Faltbehälter Waldbrand 10.000 l.
+- Fahrzeug **GW-L2** (Staffel: Gruppenführer, Maschinist, 2 Trupps) mit Plane/Spriegel, 2.000 m B-Schlauch und Tragkraftspritze TS Ultrapower 4.
+- Neue Material-Vorlagen für Wasser, Schaum, Faltbehälter, B-Schlauch und TS (rein beschreibend, die Simulation rechnet keine Mengen).
+
+### Behoben
+- Besatzung und Material der Feuerwehr-Fahrzeuge (auch HLF) wurden in der Standard-Sammlung „Planspiel Feuerwehr“ nicht auf die Sammlungs-Elemente verknüpft.
+
 ## [0.2.3] – 2026-12-23 (Testing/Entwicklung)
 
 ### Behoben

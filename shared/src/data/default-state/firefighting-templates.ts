@@ -196,12 +196,87 @@ const firefightingHazmatMaterialTemplate: MaterialTemplate = {
     treatmentRange: 0,
 };
 
+const firefightingWaterTank3000MaterialTemplate: MaterialTemplate = {
+    id: '708adbb7-cab4-439e-8904-45b6ad21988f',
+    type: 'materialTemplate',
+    name: 'Löschwassertank 3.000 l',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
+const firefightingFoamTank120MaterialTemplate: MaterialTemplate = {
+    id: '91b9e072-1219-495d-b14a-fa7e975c1c9d',
+    type: 'materialTemplate',
+    name: 'Schaummitteltank 120 l',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
+const firefightingFoldingTank10000MaterialTemplate: MaterialTemplate = {
+    id: '30b3ca9c-d32a-4446-906b-6083f2c10dff',
+    type: 'materialTemplate',
+    name: 'Faltbehälter Waldbrand 10.000 l',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
+const firefightingHoseB2000MaterialTemplate: MaterialTemplate = {
+    id: '7a3e7224-2f93-464f-8243-ff7699f6fb59',
+    type: 'materialTemplate',
+    name: 'B-Schlauch 2.000 m',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
+const firefightingPumpUltrapower4MaterialTemplate: MaterialTemplate = {
+    id: 'b16a1da9-eaac-4c50-a10c-c39a1a067126',
+    type: 'materialTemplate',
+    name: 'Tragkraftspritze TS Ultrapower 4',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
 export const firefightingDefaultMaterialTemplates = {
     standard: firefightingStandardMaterialTemplate,
     medical: firefightingMedicalMaterialTemplate,
     breathingApparatus: firefightingBreathingApparatusMaterialTemplate,
     technicalRescue: firefightingTechnicalRescueMaterialTemplate,
     hazmat: firefightingHazmatMaterialTemplate,
+    waterTank3000: firefightingWaterTank3000MaterialTemplate,
+    foamTank120: firefightingFoamTank120MaterialTemplate,
+    foldingTank10000: firefightingFoldingTank10000MaterialTemplate,
+    hoseB2000: firefightingHoseB2000MaterialTemplate,
+    pumpUltrapower4: firefightingPumpUltrapower4MaterialTemplate,
 } as const;
 
 export const firefightingDefaultMaterialTemplatesById = Object.fromEntries(
@@ -371,6 +446,57 @@ const gwGVehicleTemplate: VehicleTemplate = {
     ],
 };
 
+const tlf3000VehicleTemplate: VehicleTemplate = {
+    id: 'cac60ae7-1583-4204-b5b8-b2224c56da08',
+    type: 'vehicleTemplate',
+    vehicleType: 'TLF 3000',
+    name: 'TLF 3000 #',
+    image: {
+        url: '/assets/hlf-vehicle.png',
+        height: 120,
+        aspectRatio: 4533 / 1735,
+    },
+    patientCapacity: 0,
+    patientLoadMinutes: 0,
+    // Besatzung Trupp (1/2): Maschinist + Trupp
+    personnelTemplateIds: [
+        firefightingSinglePersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+    ],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+        firefightingWaterTank3000MaterialTemplate.id,
+        firefightingFoamTank120MaterialTemplate.id,
+        firefightingFoldingTank10000MaterialTemplate.id,
+    ],
+};
+
+const gwL2VehicleTemplate: VehicleTemplate = {
+    id: '4ccbcb2d-8369-4fa2-821f-8a10127ffa76',
+    type: 'vehicleTemplate',
+    vehicleType: 'GW-L2',
+    name: 'GW-L2 #',
+    image: {
+        url: '/assets/hlf-vehicle.png',
+        height: 120,
+        aspectRatio: 4533 / 1735,
+    },
+    patientCapacity: 0,
+    patientLoadMinutes: 0,
+    // Besatzung Staffel (1/5): Staffelführer, Maschinist, 2 Trupps
+    personnelTemplateIds: [
+        firefightingLeaderBluePersonnelTemplate.id,
+        firefightingSinglePersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+    ],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+        firefightingHoseB2000MaterialTemplate.id,
+        firefightingPumpUltrapower4MaterialTemplate.id,
+    ],
+};
+
 export const firefightingDefaultVehicleTemplates = {
     hlf: hlfVehicleTemplate,
     lf: lfVehicleTemplate,
@@ -379,6 +505,8 @@ export const firefightingDefaultVehicleTemplates = {
     rw: rwVehicleTemplate,
     elw: elwVehicleTemplate,
     gwG: gwGVehicleTemplate,
+    tlf3000: tlf3000VehicleTemplate,
+    gwL2: gwL2VehicleTemplate,
 } as const;
 
 export const firefightingDefaultVehicleTemplatesById = Object.fromEntries(
