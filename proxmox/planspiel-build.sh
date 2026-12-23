@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Baut das Planspiel aus dem Quellcode in /opt/planspiel, richtet nginx ein und startet die Dienste neu.
 set -Eeuo pipefail
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 cd /opt/planspiel
 set -a
 # shellcheck disable=SC1091

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Sichert Datenbank, .env und Login-Daten nach /var/backups/planspiel (die letzten 14 bleiben).
 set -Eeuo pipefail
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 cd /opt/planspiel
 set -a
 # shellcheck disable=SC1091

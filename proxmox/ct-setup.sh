@@ -13,6 +13,8 @@ APP_DIR=/opt/planspiel
 AUTHELIA_VERSION=4.39.16
 PG_VERSION=18
 export DEBIAN_FRONTEND=noninteractive
+export LC_ALL=C.UTF-8 LANG=C.UTF-8
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
 log() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 rand() { openssl rand -hex "${1:-24}"; }
@@ -50,6 +52,18 @@ if ! grep -q "^v${NODE_PREFIX}\." < <(node -v 2>/dev/null); then
     [ -n "$NODE_VER" ] && [ "$NODE_VER" != "null" ] || { echo "FEHLER: Keine Node.js-Version ${NODE_PREFIX}.x gefunden" >&2; exit 1; }
     echo "Installiere Node.js $NODE_VER"
     curl -fsSL "https://nodejs.org/dist/${NODE_VER}/node-${NODE_VER}-linux-${NODE_ARCH}.tar.xz" | tar -xJ --strip-components=1 -C /usr/local
+fi
+hash -r
+if ! command -v npm >/dev/null 2>&1; then
+    # Neuere Node.js-Pakete enthalten kein npm mehr: direkt aus der Registry installieren
+    echo "npm fehlt im Node.js-Paket – installiere es aus der Registry"
+    NPM_VER="$(curl -fsSL https://registry.npmjs.org/npm | jq -r --arg p "${NPM_PREFIX}." '[.versions | keys[] | select(startswith($p)) | select(test("^[0-9.]+$"))] | sort_by(split(".") | map(tonumber)) | last')"
+    [ -n "$NPM_VER" ] && [ "$NPM_VER" != "null" ] || { echo "FEHLER: Keine npm-Version ${NPM_PREFIX}.x gefunden" >&2; exit 1; }
+    install -d /usr/local/lib/node_modules/npm
+    curl -fsSL "https://registry.npmjs.org/npm/-/npm-${NPM_VER}.tgz" | tar -xz --strip-components=1 -C /usr/local/lib/node_modules/npm
+    ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+    ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+    hash -r
 fi
 if ! grep -q "^${NPM_PREFIX}\." < <(npm -v 2>/dev/null); then
     npm install -g "npm@${NPM_RANGE}"

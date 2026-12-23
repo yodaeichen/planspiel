@@ -75,7 +75,7 @@ echo ">> Container $CTID anlegen"
 pct create "$CTID" "${TPL_STORAGE}:vztmpl/${TEMPLATE}" \
     --hostname "$CT_HOSTNAME" --cores "$CORES" --memory "$RAM" --swap 2048 \
     --rootfs "${ROOTFS_STORAGE}:${DISK}" --net0 "$NET" \
-    --unprivileged 1 --onboot 1 \
+    --unprivileged 1 --features nesting=1 --onboot 1 \
     --ostype debian --tags planspiel
 pct start "$CTID"
 

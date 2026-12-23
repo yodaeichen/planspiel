@@ -3,6 +3,12 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.2.1] – 2026-12-23 (Testing/Entwicklung)
+
+### Behoben
+- Installer: npm wird aus der Registry nachinstalliert, wenn das Node.js-Paket keins enthält; PATH ist in allen Scripts gesetzt (`pct exec` hat nur eine minimale Umgebung).
+- Container wird mit `nesting=1` angelegt (von Proxmox für Debian 12 empfohlen, nötig für die systemd-Härtung der Dienste).
+
 ## [0.2.0] – 2026-12-23 (Testing/Entwicklung)
 
 ### Geändert
