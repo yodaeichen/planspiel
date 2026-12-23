@@ -3,6 +3,11 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.2.2] – 2026-12-23 (Testing/Entwicklung)
+
+### Behoben
+- Authelia wird als Programmdatei aus dem Release-Archiv installiert (die zuvor verwendete .deb-Adresse existiert nicht).
+
 ## [0.2.1] – 2026-12-23 (Testing/Entwicklung)
 
 ### Behoben

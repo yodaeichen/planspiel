@@ -125,13 +125,13 @@ if ! grep -q 1 < <(pg -tAc "SELECT 1 FROM pg_database WHERE datname='${DB_NAME}'
 fi
 
 log "Authelia (Login) ${AUTHELIA_VERSION}"
-if ! command -v authelia >/dev/null 2>&1; then
-    curl -fsSL -o /tmp/authelia.deb "https://github.com/authelia/authelia/releases/download/v${AUTHELIA_VERSION}/authelia_${AUTHELIA_VERSION}_$(dpkg --print-architecture).deb"
-    dpkg -i /tmp/authelia.deb >/dev/null
-    rm -f /tmp/authelia.deb
+if ! grep -q "v${AUTHELIA_VERSION}" < <(authelia --version 2>/dev/null); then
+    AUTH_DIR="$(mktemp -d)"
+    curl -fsSL "https://github.com/authelia/authelia/releases/download/v${AUTHELIA_VERSION}/authelia-v${AUTHELIA_VERSION}-linux-$(dpkg --print-architecture).tar.gz" | tar -xz -C "$AUTH_DIR" authelia
+    install -m 0755 "$AUTH_DIR/authelia" /usr/local/bin/authelia
+    rm -rf "$AUTH_DIR"
 fi
-# Eigene Dienstdatei verwenden, die vom Paket mitgelieferte abschalten
-systemctl disable --now authelia >/dev/null 2>&1 || true
+authelia --version
 getent passwd authelia >/dev/null || useradd --system --home-dir /var/lib/authelia --shell /usr/sbin/nologin authelia
 install -d -o authelia -g authelia -m 750 /var/lib/authelia
 install -d -o root -g authelia -m 750 /etc/authelia
@@ -228,7 +228,7 @@ Wants=network-online.target
 [Service]
 User=authelia
 Group=authelia
-ExecStart=/usr/bin/authelia --config /etc/authelia/configuration.yml
+ExecStart=/usr/local/bin/authelia --config /etc/authelia/configuration.yml
 Restart=always
 RestartSec=5
 NoNewPrivileges=true
