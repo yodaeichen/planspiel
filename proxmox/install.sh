@@ -3,7 +3,7 @@
 #
 #   bash -c "$(curl -fsSL https://raw.githubusercontent.com/yodaeichen/planspiel/dev/proxmox/install.sh)"
 #
-# Legt einen Debian-LXC an, installiert Docker und baut/startet planspiel inkl. Login (Authelia).
+# Legt einen Debian-LXC an und installiert das Planspiel direkt (Node.js, PostgreSQL, nginx, Authelia) – ohne Docker.
 set -Eeuo pipefail
 
 PS_REPO="${PS_REPO:-yodaeichen/planspiel}"
@@ -46,7 +46,7 @@ CTID=$(ask "Container-ID" "$(pvesh get /cluster/nextid)")
 pct status "$CTID" >/dev/null 2>&1 && die "Container $CTID existiert bereits."
 CT_HOSTNAME=$(ask "Hostname" "planspiel")
 CORES=$(ask "CPU-Kerne" "4")
-RAM=$(ask "Arbeitsspeicher in MB (Build braucht mind. 6144)" "8192")
+RAM=$(ask "Arbeitsspeicher in MB (der Build braucht mind. 6144)" "8192")
 DISK=$(ask "Festplatte in GB" "32")
 ROOTFS_STORAGE=$(pick_storage rootdir "Storage für den Container")
 TPL_STORAGE=$(pick_storage vztmpl "Storage für die Debian-Vorlage")
@@ -75,7 +75,7 @@ echo ">> Container $CTID anlegen"
 pct create "$CTID" "${TPL_STORAGE}:vztmpl/${TEMPLATE}" \
     --hostname "$CT_HOSTNAME" --cores "$CORES" --memory "$RAM" --swap 2048 \
     --rootfs "${ROOTFS_STORAGE}:${DISK}" --net0 "$NET" \
-    --unprivileged 1 --features nesting=1,keyctl=1 --onboot 1 \
+    --unprivileged 1 --onboot 1 \
     --ostype debian --tags planspiel
 pct start "$CTID"
 
@@ -103,7 +103,7 @@ umask 077
 pct push "$CTID" "$TMPD/ct-setup.sh" /root/ct-setup.sh --perms 0700
 pct push "$CTID" "$TMPD/planspiel-install.env" /root/planspiel-install.env --perms 0600
 
-echo ">> Installation im Container (dauert, v.a. der erste Docker-Build)"
+echo ">> Installation im Container (dauert, v.a. der Build)"
 if ! pct exec "$CTID" -- bash /root/ct-setup.sh /root/planspiel-install.env; then
     echo "FEHLER: Die Installation im Container $CTID ist fehlgeschlagen (Meldung siehe oben)." >&2
     echo "Nach Behebung erneut starten (läuft sicher mehrfach):" >&2

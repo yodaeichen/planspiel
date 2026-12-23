@@ -3,6 +3,13 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.2.0] – 2026-12-23 (Testing/Entwicklung)
+
+### Geändert
+- Installation ohne Docker: Node.js, PostgreSQL 18, nginx und Authelia laufen direkt im LXC als systemd-Dienste; `docker-compose.prod.yml` entfällt.
+- Neuer Befehl `planspiel-build` (Bauen, nginx, Neustart); `planspiel-update` und `planspiel-backup` angepasst.
+- Installer und Update-Script geben bei unvollständiger Installation einen Wiederaufnahme-Befehl aus.
+
 ## [0.1.1] – 2026-12-23 (Testing/Entwicklung)
 
 ### Geändert

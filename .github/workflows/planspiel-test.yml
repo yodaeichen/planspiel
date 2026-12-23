@@ -15,10 +15,6 @@ jobs:
                   for f in proxmox/*.sh; do bash -n "$f"; done
                   sudo apt-get install -y shellcheck
                   shellcheck -S warning proxmox/*.sh
-            - name: Compose-Datei prüfen
-              run: |
-                  touch .env
-                  docker compose -f docker-compose.prod.yml config -q
 
     templates:
         runs-on: ubuntu-latest

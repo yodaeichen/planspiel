@@ -33,6 +33,3 @@ benchmark/data/*
 frontend/src/assets/source-code/*
 
 docs/book
-
-# planspiel (MB-IT): vom Installer erzeugte Daten
-/authelia-data/
