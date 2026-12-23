@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Baut das Planspiel aus dem Quellcode in /opt/planspiel, richtet nginx ein und startet die Dienste neu.
 set -Eeuo pipefail
+umask 022
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 cd /opt/planspiel
 set -a
@@ -32,6 +33,11 @@ fi
 if command -v mdbook >/dev/null 2>&1; then
     (cd docs && mdbook build) || echo "WARNUNG: Anleitung konnte nicht gebaut werden."
 fi
+
+echo "==> Dateirechte (nginx muss das Frontend lesen dürfen, .env bleibt privat)"
+chmod 755 /opt/planspiel
+chmod -R o+rX /opt/planspiel/frontend /opt/planspiel/docs 2>/dev/null || true
+chmod 600 /opt/planspiel/.env
 
 echo "==> nginx konfigurieren"
 sed -e "s|/usr/local/app/frontend|${DIST}|" \

@@ -3,6 +3,11 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.2.3] – 2026-12-23 (Testing/Entwicklung)
+
+### Behoben
+- Dateirechte: Das Frontend war für nginx nicht lesbar (500, Umleitungsschleife), weil das Setup unter einer strengen Umask lief. Setup und Build setzen jetzt Umask 022 und die nötigen Rechte; `.env` bleibt 600.
+
 ## [0.2.2] – 2026-12-23 (Testing/Entwicklung)
 
 ### Behoben

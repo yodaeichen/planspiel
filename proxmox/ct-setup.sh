@@ -12,6 +12,7 @@ ENV_FILE="${1:-/root/planspiel-install.env}"
 APP_DIR=/opt/planspiel
 AUTHELIA_VERSION=4.39.16
 PG_VERSION=18
+umask 022
 export DEBIAN_FRONTEND=noninteractive
 export LC_ALL=C.UTF-8 LANG=C.UTF-8
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
