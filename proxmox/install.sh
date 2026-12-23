@@ -9,7 +9,7 @@ set -Eeuo pipefail
 PS_REPO="${PS_REPO:-yodaeichen/planspiel}"
 PS_BRANCH="${PS_BRANCH:-dev}"
 RAW="https://raw.githubusercontent.com/${PS_REPO}/${PS_BRANCH}/proxmox"
-TITLE="planspiel – FüSim Digital Feuerwehr (MB-IT Solutions)"
+TITLE="Planspiel – Installer"
 
 die() { echo "FEHLER: $*" >&2; exit 1; }
 [ "$(id -u)" -eq 0 ] || die "Bitte als root auf dem Proxmox-Host ausführen."

@@ -1,8 +1,8 @@
-# planspiel – FüSim Digital Feuerwehr (MB-IT Solutions)
+# Planspiel
 
 > **Testing/Entwicklung – Nutzung auf eigene Gefahr.**
 
-Fork von [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital) (AGPL-3.0) mit Feuerwehr-Fahrzeugen (LF, TLF, DLK, RW, ELW, GW-G) und Einsatzszenarien (Zimmerbrand, Verkehrsunfall mit technischer Rettung, Gefahrgut/ABC). Änderungen: [CHANGELOG-planspiel.md](CHANGELOG-planspiel.md).
+Webanwendung zur Ausbildung von Führungskräften der Feuerwehr. Eigenständig weiterentwickelte Version der Open-Source-Software [FüSim Digital](https://github.com/hpi-sam/fuesim-digital) (AGPL-3.0, Hasso-Plattner-Institut) mit Feuerwehr-Fahrzeugen (LF, TLF, DLK, RW, ELW, GW-G) und Einsatzszenarien (Zimmerbrand, Verkehrsunfall mit technischer Rettung, Gefahrgut/ABC). Änderungen: [CHANGELOG-planspiel.md](CHANGELOG-planspiel.md).
 
 ## Installation auf Proxmox (Einzeiler)
 
@@ -36,6 +36,10 @@ Der Container wird am Tag `planspiel` erkannt; bei mehreren Containern die ID an
 Im Container selbst: `planspiel-update` und `planspiel-backup` (nach `/var/backups/planspiel`).
 
 ---
+
+## Ursprungsprojekt: FüSim Digital (Original-README)
+
+Die folgenden Abschnitte stammen unverändert aus dem Ursprungsprojekt und beschreiben dessen Aufbau und Entwicklung.
 
 # FüSim Digital
 

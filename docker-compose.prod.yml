@@ -1,4 +1,4 @@
-# Produktiv-Stack für "planspiel" (MB-IT Solutions Fork von FüSim Digital)
+# Produktiv-Stack für das Planspiel
 # Wird vom Proxmox-Installer (proxmox/install.sh) verwendet:
 #   docker compose -f docker-compose.prod.yml up -d --build
 # Die Konfiguration steht in .env (vom Installer erzeugt, nicht im Git).

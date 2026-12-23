@@ -143,7 +143,7 @@ describe('A trainer in the marketplace', () => {
             '[data-cy="availableCollectionItem"][data-visibility="embedded"]'
         )
             .find(
-                '[data-cy="selectCollectionButton"][data-collection="FüSim Digital 2025 Übungselemente"]'
+                '[data-cy="selectCollectionButton"][data-collection="Planspiel Übungselemente"]'
             )
             .should('exist')
             .click();

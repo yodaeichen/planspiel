@@ -1,7 +1,13 @@
-# Changelog planspiel (MB-IT Solutions Fork)
+# Changelog Planspiel
 
-Änderungen gegenüber dem Upstream-Projekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
+Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
+
+## [0.1.1] – 2026-12-23 (Testing/Entwicklung)
+
+### Geändert
+- Eigenständiges Auftreten als „Planspiel“: Name in Kopf-/Fußzeile, Seitentitel, Startseite und Standard-Sammlungen; Feedback-Link führt zu den GitHub-Issues statt zur Upstream-Adresse.
+- Startseite nennt Herkunft (FüSim Digital/HPI, FüSim MANV/BBK) und Lizenz; Partnerlogos des Ursprungsprojekts entfernt.
 
 ## [0.1.0] – 2026-12-23 (Testing/Entwicklung)
 

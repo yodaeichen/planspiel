@@ -45,7 +45,7 @@ const fuesimDigital20250629DefaultCollectionData: DefaultCollection = {
     versionId: collectionVersionIdSchema.parse(
         'collection_version_7743eb0c-dee1-4d7a-9159-911c7a2e9253'
     ),
-    title: 'FüSim Digital 2025 Übungselemente',
+    title: 'Planspiel Übungselemente',
     description: '',
     archived: false,
     createdAt: new Date(2022, 6, 27), // 27.07.2022 (date where, notsan was added e.g.)
@@ -117,7 +117,7 @@ const fuesimDigitalFirefighting2026DefaultCollectionData: DefaultCollection = {
     versionId: collectionVersionIdSchema.parse(
         'collection_version_52deede7-ed1e-4a8a-a4d5-7060b929b03b'
     ),
-    title: 'FüSim Digital Feuerwehr 2026',
+    title: 'Planspiel Feuerwehr',
     description: '',
     archived: false,
     createdAt: new Date(2026, 7, 31), // 31.07.2026
