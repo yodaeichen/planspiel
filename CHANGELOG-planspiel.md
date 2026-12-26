@@ -3,6 +3,11 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.4.4] – 2026-12-26 (Testing/Entwicklung)
+
+### Geändert
+- TLF-3000-Bild: Rollläden nach dem Original angeordnet (hinten schmal, dann mittel, vorn groß, dahinter ein schmaler Pfeiler am Fahrerhaus).
+
 ## [0.4.3] – 2026-12-26 (Testing/Entwicklung)
 
 ### Geändert
