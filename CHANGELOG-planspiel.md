@@ -3,6 +3,11 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.4.2] – 2026-12-26 (Testing/Entwicklung)
+
+### Geändert
+- TLF-3000-Bild kompakter und höher gezeichnet (kürzerer Aufbau, größeres Fahrerhaus), Seitenverhältnis 1200:625.
+
 ## [0.4.1] – 2026-12-26 (Testing/Entwicklung)
 
 ### Geändert
