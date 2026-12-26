@@ -3,6 +3,12 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.5.1] – 2026-12-26 (Testing/Entwicklung)
+
+### Geändert
+- GW-L 2: Geräteraum mit einem Rollladen hinter dem Fahrerhaus, dahinter Pritsche mit Plane und Spriegel.
+- MTF: kompakterer Kleinbus, Fenster und Außenspiegel korrigiert, Bildhöhe angepasst.
+
 ## [0.5.0] – 2026-12-26 (Testing/Entwicklung)
 
 ### Hinzugefügt

@@ -625,8 +625,8 @@ const mtfVehicleTemplate: VehicleTemplate = {
     name: 'MTF #',
     image: {
         url: '/assets/mtf-vehicle.png',
-        height: 107,
-        aspectRatio: 1200 / 602,
+        height: 80,
+        aspectRatio: 1200 / 489,
     },
     patientCapacity: 0,
     patientLoadMinutes: 0,
