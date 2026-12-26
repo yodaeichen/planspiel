@@ -452,9 +452,9 @@ const tlf3000VehicleTemplate: VehicleTemplate = {
     vehicleType: 'TLF 3000',
     name: 'TLF 3000 #',
     image: {
-        url: '/assets/hlf-vehicle.png',
-        height: 120,
-        aspectRatio: 4533 / 1735,
+        url: '/assets/tlf3000-vehicle.png',
+        height: 125,
+        aspectRatio: 1200 / 506,
     },
     patientCapacity: 0,
     patientLoadMinutes: 0,

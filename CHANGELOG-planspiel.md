@@ -3,6 +3,11 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.4.1] – 2026-12-26 (Testing/Entwicklung)
+
+### Geändert
+- TLF 3000 hat ein eigenes Fahrzeugbild (Seitenansicht im Stil der anderen Fahrzeuge, rot mit gelben Streifen, Dachkasten, Blaulicht, Rollläden), gezeichnet nach Fotos des TLF.
+
 ## [0.4.0] – 2026-12-26 (Testing/Entwicklung)
 
 ### Hinzugefügt
