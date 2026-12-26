@@ -3,6 +3,16 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.6.0] – 2026-12-26 (Testing/Entwicklung)
+
+### Hinzugefügt
+- Fahrzeuge der übrigen Löschgruppen der Feuerwehr Kreuztal nach den Angaben der Fahrzeugseiten, mit gezeichneten Seitenansichten: **LF 10**, **MLF**, **LF 20/1** (3000 l Wasser, 200 l Schaum, Dachwerfer), **GW-L** (Rollcontainer, Ladebordwand), **PKW** (Pick-up), **MTW**.
+- Neue Material-Vorlagen: Löschwassertank 1.200 l, Schaummitteltank 200 l, Dachwerfer 1.200 l/min, Rollcontainer (5 Stück).
+
+### Geändert
+- Bisherige allgemeine Vorlagen angepasst und mit Bild versehen: **TLF 2000** (vorher „TLF“, 3000 l Wasser), **DLAK 23-12** (vorher „DLK“), **ELW 1** (vorher „ELW“).
+- Alle Bilder dieser Fahrzeuge sind nach Fahrzeugtyp gezeichnet, nicht nach Fotos.
+
 ## [0.5.1] – 2026-12-26 (Testing/Entwicklung)
 
 ### Geändert

@@ -322,6 +322,62 @@ const firefightingHoseCassettesMaterialTemplate: MaterialTemplate = {
     treatmentRange: 0,
 };
 
+const firefightingWaterTank1200MaterialTemplate: MaterialTemplate = {
+    id: 'c7ca3b25-7fcb-46cc-a92a-266c4201f6ea',
+    type: 'materialTemplate',
+    name: 'Löschwassertank 1.200 l',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
+const firefightingFoamTank200MaterialTemplate: MaterialTemplate = {
+    id: '72a515fa-2aee-4524-ac38-a54e00e51ff9',
+    type: 'materialTemplate',
+    name: 'Schaummitteltank 200 l',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
+const firefightingRoofMonitorMaterialTemplate: MaterialTemplate = {
+    id: 'c8cb5acf-e4e2-4a65-9ace-8642efaba476',
+    type: 'materialTemplate',
+    name: 'Dachwerfer 1.200 l/min',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
+const firefightingRollContainersMaterialTemplate: MaterialTemplate = {
+    id: 'a900e35c-82de-49d0-b5f7-57a419aeb11c',
+    type: 'materialTemplate',
+    name: 'Rollcontainer (5 Stück)',
+    image: {
+        url: '/assets/big-material.svg',
+        height: 35,
+        aspectRatio: 1,
+    },
+    canCaterFor: newCanCaterFor(0, 0, 0, 'and'),
+    overrideTreatmentRange: 0,
+    treatmentRange: 0,
+};
+
 export const firefightingDefaultMaterialTemplates = {
     standard: firefightingStandardMaterialTemplate,
     medical: firefightingMedicalMaterialTemplate,
@@ -337,6 +393,10 @@ export const firefightingDefaultMaterialTemplates = {
     foam6x20: firefightingFoam6x20MaterialTemplate,
     foldingTank5000: firefightingFoldingTank5000MaterialTemplate,
     hoseCassettes: firefightingHoseCassettesMaterialTemplate,
+    waterTank1200: firefightingWaterTank1200MaterialTemplate,
+    foamTank200: firefightingFoamTank200MaterialTemplate,
+    roofMonitor: firefightingRoofMonitorMaterialTemplate,
+    rollContainers: firefightingRollContainersMaterialTemplate,
 } as const;
 
 export const firefightingDefaultMaterialTemplatesById = Object.fromEntries(
@@ -406,12 +466,12 @@ const lfVehicleTemplate: VehicleTemplate = {
 const tlfVehicleTemplate: VehicleTemplate = {
     id: 'a8b069fe-2a3b-400d-afe0-5bfc28de4085',
     type: 'vehicleTemplate',
-    vehicleType: 'TLF',
-    name: 'TLF #',
+    vehicleType: 'TLF 2000',
+    name: 'TLF 2000 #',
     image: {
-        url: '/assets/hlf-vehicle.png',
-        height: 120,
-        aspectRatio: 4533 / 1735,
+        url: '/assets/tlf2000-vehicle.png',
+        height: 118,
+        aspectRatio: 1200 / 626,
     },
     patientCapacity: 0,
     patientLoadMinutes: 0,
@@ -420,18 +480,21 @@ const tlfVehicleTemplate: VehicleTemplate = {
         firefightingSquadPersonnelTemplate.id,
         firefightingSquadPersonnelTemplate.id,
     ],
-    materialTemplateIds: [firefightingStandardMaterialTemplate.id],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+        firefightingWaterTank3000MaterialTemplate.id,
+    ],
 };
 
 const dlkVehicleTemplate: VehicleTemplate = {
     id: 'e5dd030e-31c3-4f2f-b877-0b8cb4ceb1a9',
     type: 'vehicleTemplate',
-    vehicleType: 'DLK',
-    name: 'DLK #',
+    vehicleType: 'DLAK 23-12',
+    name: 'DLAK 23-12 #',
     image: {
-        url: '/assets/hlf-vehicle.png',
-        height: 120,
-        aspectRatio: 4533 / 1735,
+        url: '/assets/dlak-vehicle.png',
+        height: 118,
+        aspectRatio: 1200 / 567,
     },
     patientCapacity: 0,
     patientLoadMinutes: 0,
@@ -468,12 +531,12 @@ const rwVehicleTemplate: VehicleTemplate = {
 const elwVehicleTemplate: VehicleTemplate = {
     id: '45fc0a92-80db-4299-87af-5b1f0ecd0027',
     type: 'vehicleTemplate',
-    vehicleType: 'ELW',
-    name: 'ELW #',
+    vehicleType: 'ELW 1',
+    name: 'ELW 1 #',
     image: {
-        url: '/assets/hlf-vehicle.png',
-        height: 120,
-        aspectRatio: 4533 / 1735,
+        url: '/assets/elw-vehicle.png',
+        height: 112,
+        aspectRatio: 1200 / 647,
     },
     patientCapacity: 0,
     patientLoadMinutes: 0,
@@ -642,6 +705,165 @@ const mtfVehicleTemplate: VehicleTemplate = {
     ],
 };
 
+const lf10VehicleTemplate: VehicleTemplate = {
+    id: '4a985b14-9adb-462b-91fd-2132cd13c555',
+    type: 'vehicleTemplate',
+    vehicleType: 'LF 10',
+    name: 'LF 10 #',
+    image: {
+        url: '/assets/lf10-vehicle.png',
+        height: 118,
+        aspectRatio: 1200 / 657,
+    },
+    patientCapacity: 0,
+    patientLoadMinutes: 0,
+    personnelTemplateIds: [
+        firefightingLeaderBluePersonnelTemplate.id,
+        firefightingSinglePersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+    ],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingWaterTank1200MaterialTemplate.id,
+    ],
+};
+
+const mlfVehicleTemplate: VehicleTemplate = {
+    id: '89b3a3e2-8db8-4446-a25a-5452294f2611',
+    type: 'vehicleTemplate',
+    vehicleType: 'MLF',
+    name: 'MLF #',
+    image: {
+        url: '/assets/mlf-vehicle.png',
+        height: 112,
+        aspectRatio: 1200 / 692,
+    },
+    patientCapacity: 0,
+    patientLoadMinutes: 0,
+    personnelTemplateIds: [
+        firefightingLeaderBluePersonnelTemplate.id,
+        firefightingSinglePersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+    ],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingWaterTank1000MaterialTemplate.id,
+    ],
+};
+
+const lf201VehicleTemplate: VehicleTemplate = {
+    id: 'fb97967f-702f-47ae-9c3b-571e54dc33d4',
+    type: 'vehicleTemplate',
+    vehicleType: 'LF 20/1',
+    name: 'LF 20/1 #',
+    image: {
+        url: '/assets/lf201-vehicle.png',
+        height: 120,
+        aspectRatio: 1200 / 628,
+    },
+    patientCapacity: 0,
+    patientLoadMinutes: 0,
+    personnelTemplateIds: [
+        firefightingLeaderBluePersonnelTemplate.id,
+        firefightingSinglePersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+    ],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingWaterTank3000MaterialTemplate.id,
+        firefightingFoamTank200MaterialTemplate.id,
+        firefightingRoofMonitorMaterialTemplate.id,
+    ],
+};
+
+const gwLVehicleTemplate: VehicleTemplate = {
+    id: 'af62d7ca-526c-40e6-a9d6-2f03b01b1c1e',
+    type: 'vehicleTemplate',
+    vehicleType: 'GW-L',
+    name: 'GW-L #',
+    image: {
+        url: '/assets/gwl-vehicle.png',
+        height: 118,
+        aspectRatio: 1200 / 578,
+    },
+    patientCapacity: 0,
+    patientLoadMinutes: 0,
+    personnelTemplateIds: [
+        firefightingLeaderBluePersonnelTemplate.id,
+        firefightingSinglePersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+    ],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingBreathingApparatusMaterialTemplate.id,
+        firefightingRollContainersMaterialTemplate.id,
+    ],
+};
+
+const pkwVehicleTemplate: VehicleTemplate = {
+    id: '2edf3afe-b7a0-4347-bb61-0bf2cd7a339a',
+    type: 'vehicleTemplate',
+    vehicleType: 'PKW',
+    name: 'PKW #',
+    image: {
+        url: '/assets/pkw-vehicle.png',
+        height: 72,
+        aspectRatio: 1200 / 451,
+    },
+    patientCapacity: 0,
+    patientLoadMinutes: 0,
+    personnelTemplateIds: [
+        firefightingLeaderBluePersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+    ],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+        firefightingMedicalMaterialTemplate.id,
+    ],
+};
+
+const mtwVehicleTemplate: VehicleTemplate = {
+    id: '180b08e6-58b8-41c0-8578-ef3640d087cb',
+    type: 'vehicleTemplate',
+    vehicleType: 'MTW',
+    name: 'MTW #',
+    image: {
+        url: '/assets/mtf-vehicle.png',
+        height: 80,
+        aspectRatio: 1200 / 489,
+    },
+    patientCapacity: 0,
+    patientLoadMinutes: 0,
+    personnelTemplateIds: [
+        firefightingSinglePersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+        firefightingSquadPersonnelTemplate.id,
+    ],
+    materialTemplateIds: [
+        firefightingStandardMaterialTemplate.id,
+    ],
+};
+
 export const firefightingDefaultVehicleTemplates = {
     hlf: hlfVehicleTemplate,
     lf: lfVehicleTemplate,
@@ -655,6 +877,12 @@ export const firefightingDefaultVehicleTemplates = {
     lf20: lf20VehicleTemplate,
     lf20KatS: lf20KatSVehicleTemplate,
     mtf: mtfVehicleTemplate,
+    lf10: lf10VehicleTemplate,
+    mlf: mlfVehicleTemplate,
+    lf201: lf201VehicleTemplate,
+    gwL: gwLVehicleTemplate,
+    pkw: pkwVehicleTemplate,
+    mtw: mtwVehicleTemplate,
 } as const;
 
 export const firefightingDefaultVehicleTemplatesById = Object.fromEntries(
