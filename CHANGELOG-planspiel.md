@@ -3,6 +3,17 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.4.0] – 2026-12-26 (Testing/Entwicklung)
+
+### Hinzugefügt
+- Anleitung „Planspiel erstellen – Schnellstart“ und „Eigene Fahrzeuge, Material und Symbole“ (unter Hilfe, auf der Startseite verlinkt).
+- Ordner für eigene Bilder: Dateien in `/var/lib/planspiel/eigene-bilder/` werden unter `/eigene-bilder/<datei>` ausgeliefert und können im Formular als Bildadresse eingetragen werden. Der Ordner ist Teil von `planspiel-backup`.
+- Hinweis zu eigenen Bildern im Bildformular der Übungselemente.
+
+### Geändert
+- Bildadresse im Formular akzeptiert auch relative Pfade (Eingabefeld ohne Browser-URL-Prüfung).
+- Titel der Anleitung: „Anleitung für das Planspiel“.
+
 ## [0.3.0] – 2026-12-23 (Testing/Entwicklung)
 
 ### Geändert

@@ -44,6 +44,14 @@ sed -e "s|/usr/local/app/frontend|${DIST}|" \
     -e "s|/usr/local/app/docs/|/opt/planspiel/docs/book/|" \
     -e "s/client_max_body_size [0-9]\+[A-Za-z]\?;/client_max_body_size ${DFM_UPLOAD_LIMIT:-200m};/" \
     docker/nginx-fuesim-digital.conf > /etc/nginx/sites-available/planspiel
+# Eigene Bilder (Fahrzeuge, Symbole): Dateien in /var/lib/planspiel/eigene-bilder legen,
+# im Formular als Bildadresse /eigene-bilder/<datei> eintragen.
+mkdir -p /var/lib/planspiel/eigene-bilder
+chmod 755 /var/lib/planspiel /var/lib/planspiel/eigene-bilder
+chmod -R a+rX /var/lib/planspiel/eigene-bilder
+sed -i '/^    location \/assets\/about {/i\    location /eigene-bilder/ {\n        alias /var/lib/planspiel/eigene-bilder/;\n        expires 1h;\n    }\n' /etc/nginx/sites-available/planspiel
+grep -q "location /eigene-bilder/" /etc/nginx/sites-available/planspiel \
+    || echo "WARNUNG: nginx-Block für eigene Bilder konnte nicht eingefügt werden."
 ln -sf /etc/nginx/sites-available/planspiel /etc/nginx/sites-enabled/planspiel
 rm -f /etc/nginx/sites-enabled/default
 nginx -t

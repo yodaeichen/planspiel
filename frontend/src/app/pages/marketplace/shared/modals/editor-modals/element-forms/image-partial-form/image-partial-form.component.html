@@ -2,11 +2,19 @@
     <label class="form-label">Bildadresse:</label>
     <input
         [formField]="imageForm().url"
-        type="url"
+        type="text"
         class="form-control"
-        placeholder="https://example.com/image.png"
+        placeholder="/eigene-bilder/tlf3000.png oder https://example.com/image.png"
         data-cy="imageUrlInput"
     />
+    <div class="form-text">
+        Eigene Bilder liegen auf dem Server im Ordner
+        <code>/var/lib/planspiel/eigene-bilder/</code> und werden hier als
+        <code>/eigene-bilder/dateiname.png</code> eingetragen. Mehr in der
+        <a href="/about/help/0_planspiel/eigene-vorlagen.html" target="_blank"
+            >Anleitung</a
+        >.
+    </div>
     <app-display-model-validation
         [field]="imageForm().url()"
     ></app-display-model-validation>

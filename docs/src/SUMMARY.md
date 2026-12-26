@@ -2,10 +2,12 @@
 <!-- How to structure docs: https://rust-lang.github.io/mdBook/format/summary.html -->
 <!-- How to format docs with markdown: https://rust-lang.github.io/mdBook/format/markdown.html -->
 
-# Anleitung für die FüSim Digital
+# Anleitung für das Planspiel
 
 [Startseite](index.md)
 
+- [Planspiel erstellen – Schnellstart](0_planspiel/index.md)
+    - [Eigene Fahrzeuge, Material und Symbole](0_planspiel/eigene-vorlagen.md)
 - [Tutorial](1_tutorial/index.md)
 - [Übungen](2_exercises/index.md)
     - [Allgemeines](2_exercises/1_general.md)

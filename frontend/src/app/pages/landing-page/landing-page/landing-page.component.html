@@ -57,10 +57,21 @@
                 <div class="d-flex flex-row justify-content-start">
                     <h2>Neue Übung erstellen</h2>
                     <div class="flex-grow-1"></div>
-                    <app-help-button
-                        url="2_exercises/1_general.html#übungen-anlegen"
-                    />
+                    <app-help-button url="0_planspiel/index.html" />
                 </div>
+                <p class="mb-3">
+                    <i class="bi bi-book me-1"></i>
+                    Neu hier?
+                    <a href="/about/help/0_planspiel/index.html" target="_blank"
+                        >Anleitung: Planspiel erstellen</a
+                    >
+                    und
+                    <a
+                        href="/about/help/0_planspiel/eigene-vorlagen.html"
+                        target="_blank"
+                        >eigene Fahrzeuge und Symbole anlegen</a
+                    >.
+                </p>
                 @if (auth.authData().user) {
                     <div class="mb-3">
                         <p class="lead">

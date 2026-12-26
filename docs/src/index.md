@@ -1,4 +1,8 @@
-# Anleitung für die FüSim Digital
+# Anleitung für das Planspiel
+
+> **Neu hier?** Starte mit dem [Schnellstart: Planspiel erstellen](0_planspiel/index.md) und lies danach, wie du [eigene Fahrzeuge und Symbole](0_planspiel/eigene-vorlagen.md) anlegst.
+
+Das Planspiel basiert auf der FüSim Digital. Die folgenden Kapitel stammen zum großen Teil aus deren Anleitung.
 
 ## Was ist die FüSim Digital?
 
