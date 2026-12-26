@@ -3,6 +3,14 @@
 Änderungen gegenüber dem Ursprungsprojekt [hpi-sam/fuesim-digital](https://github.com/hpi-sam/fuesim-digital).
 Der Changelog von Upstream steht in `CHANGELOG.md`. Versionierung: SemVer, Version in `VERSION`.
 
+## [0.5.0] – 2026-12-26 (Testing/Entwicklung)
+
+### Hinzugefügt
+- Fahrzeuge der Löschgruppe Eichen als Vorlagen mit gezeichneten Seitenansichten: **LF 20**, **LF 20 KatS** (1.000 l Wasser, 6 × 20 l Schaum, Faltbehälter 5.000 l, Schlauchkassetten), **MTF**.
+- GW-L 2 mit eigenem Bild (Pritsche mit Plane und Spriegel).
+- Neue Material-Vorlagen: Löschwassertank 1.000 l, Schaummittel 6 × 20 l, Faltbehälter 5.000 l, Schlauchkassetten 5 × 3 B-Schläuche.
+- Die Bilder von LF 20, LF 20 KatS, MTF und GW-L 2 sind nach Fahrzeugtyp gezeichnet, nicht nach Fotos.
+
 ## [0.4.4] – 2026-12-26 (Testing/Entwicklung)
 
 ### Geändert
